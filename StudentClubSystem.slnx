@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="StudentClubSystem.Domain/StudentClubSystem.Domain.csproj" />
   <Project Path="StudentClubSystem.Application/StudentClubSystem.Application.csproj" />
+  <Project Path="StudentClubSystem.Infrastructure/StudentClubSystem.Infrastructure.csproj" />
   <Project Path="StudentClubSystem.Tests/StudentClubSystem.Tests.csproj" />
 </Solution>
