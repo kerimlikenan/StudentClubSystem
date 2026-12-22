@@ -1,0 +1,30 @@
+rules:
+  - id: avoid-raw-sql
+    languages: [csharp]
+    severity: ERROR
+    message: Prefer parameterized FromSql or ExecuteSql calls.
+    pattern-either:
+      - pattern: $DB.FromSqlRaw(...)
+      - pattern: $DB.ExecuteSqlRaw(...)
+      - pattern: $DB.ExecuteSqlRawAsync(...)
+  - id: avoid-sensitive-ef-logs
+    languages: [csharp]
+    severity: ERROR
+    message: Keep student numbers and query parameters out of application logs.
+    pattern-either:
+      - pattern: $OPTIONS.EnableSensitiveDataLogging()
+      - pattern: $OPTIONS.EnableSensitiveDataLogging(true)
+  - id: avoid-exception-disclosure
+    languages: [csharp]
+    severity: ERROR
+    message: Use the central problem details handler.
+    pattern-either:
+      - pattern: $APP.UseDeveloperExceptionPage(...)
+      - pattern: Results.Problem($ERROR.ToString(), ...)
+  - id: apply-migrations
+    languages: [csharp]
+    severity: ERROR
+    message: Use schema migrations on startup.
+    pattern-either:
+      - pattern: $DB.EnsureCreated()
+      - pattern: $DB.EnsureCreatedAsync(...)

@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+**/Migrations/
+**/TestResults/
+.vs/
+.git/

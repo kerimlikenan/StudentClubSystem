@@ -1,14 +1,16 @@
 ## Nə dəyişdi və niyə?
 
-## Necə yoxladıq?
+## Necə yoxladım?
 
-- [ ] Uğurlu ssenarini və səhv girişləri yoxladım.
-- [ ] Növbə qaydası dəyişibsə, uyğun testi əlavə etdim.
+- [ ] Əsas ssenarini və səhv girişləri yoxladım.
+- [ ] Qeydiyyat qaydası dəyişibsə, uyğun testi əlavə etdim və ya yenilədim.
+- [ ] Yeni paket əlavə etmişəmsə, versiyasını və lisenziyasını yoxladım.
 
-## AI hansı hissədə kömək etdi?
+## AI istifadəsi
 
-İstifadə etdiyiniz aləti, təsir etdiyi faylları və özünüzün yoxladığınız hissələri yazın. İstifadə etməmisinizsə, bunu qeyd edin.
+Hansı alətdən istifadə etdim? Hansı faylları hazırlamağa kömək etdi? Hansı hissələri özüm yoxladım?
 
-## İcmal
+## Birləşdirmədən əvvəl
 
-Başqa komanda üzvü kodu nəzərdən keçirsin. Yeni paket varsa, versiyasını və lisenziyasını yoxlasın.
+- [ ] Dəyişən faylları nəzərdən keçirdim.
+- [ ] GitHub Actions-da `verify` uğurla başa çatdı.
