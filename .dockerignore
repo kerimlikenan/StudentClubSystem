@@ -1,0 +1,11 @@
+**/bin
+**/obj
+**/TestResults
+**/.vs
+.git
+.env*
+docs
+.github
+StudentClubSystem.Tests
+**/appsettings.Development.json
+**/Properties/launchSettings.json
