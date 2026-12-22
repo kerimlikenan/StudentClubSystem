@@ -8,7 +8,7 @@ Təşkilatçı yer sayını artıranda tədbirin məlumatı və gözləyən təl
 
 ## Qərar
 
-Bir API və bir PostgreSQL bazası istifadə edirik. Klublar, tədbirlər və qeydiyyatlar ayrıca modullardır. Onların açıq interfeysləri Application qatındadır.
+Layihəni bir HTTP API və bir PostgreSQL bazası ilə qurdum. Klublar, tədbirlər və qeydiyyatlar ayrıca modullardır. Onların açıq interfeysləri Application qatındadır.
 
 | Modul | İnterfeys | Məsuliyyət |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Domain qaydaları saxlayır və digər layihələrə istinad etmir. Application 
 1. `EventTransaction` PostgreSQL tranzaksiyası açır və tədbirin sətrini `SELECT ... FOR UPDATE` ilə kilidləyir.
 2. Kilidi alan sorğu tədbirin başlanmadığını yoxlayır və təsdiqlənmiş iştirakçıları sayır.
 3. Qeydiyyat yazılır və tranzaksiya təsdiqlənir. İkinci sorğu yalnız bundan sonra sayır. `ReadCommitted` rejimində yeni sayım birinci sorğunun nəticəsini görür.
-4. Növbədə sıra qeydiyyatın bazada yaranan ID-si ilə müəyyən olunur. Paralel sorğularda brauzerdə düymənin basıldığı anı bilmirik. Kilidi alıb yazını yaradan sorğu əvvəl sayılır.
+4. Növbədə sıra qeydiyyatın bazada yaranan ID-si ilə müəyyən olunur. Paralel sorğularda kilidi birinci alan və qeydiyyatı uğurla tamamlayan sorğu növbədə əvvəl gəlir.
 
 Ləğv və yer sayının redaktəsi eyni kiliddən keçir. İlk gözləyənin seçilməsi və statusların yazılması bir tranzaksiyada baş verir. Saxlama uğursuz olsa, dəyişikliklər geri qaytarılır. Eyni tədbir və tələbə üçün ikinci aktiv qeydiyyatı bazadakı `ux_active_registration` indeksi də bloklayır.
 

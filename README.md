@@ -2,6 +2,8 @@
 
 Klub bir görüş üçün 20 yer ayırıb. 21-ci tələbə də qeydiyyatdan keçə bilir, amma gözləmə siyahısına düşür. İştirakçılardan biri qeydiyyatını ləğv edən kimi həmin tələbə boş yeri tutur. Təşkilatçı siyahını əl ilə dəyişmir.
 
+Bu, müəllimin razılığı ilə fərdi hazırladığım semestr layihəsidir. Vaxtım az olduğu üçün bu layihədə AI-dan geniş istifadə etdim. [Codex-in hansı hissələrdə kömək etdiyini](docs/workflow.md#ai-istifadəsi) ayrıca qeyd etmişəm.
+
 ## İşə salmaq
 
 Docker Desktop işləyərkən `StudentClubSystem.slnx` olan qovluqda bu əmri icra edin.
@@ -50,5 +52,5 @@ Bu versiya lokal dərs demosu üçündür. Tələbə nömrəsi istifadəçinin k
 - [C4 diaqramları](docs/c4.md)
 - [ADR 001 · Arxitektura](docs/adr/001-architecture.md)
 - [ADR 002 · Texnologiya seçimi](docs/adr/002-technology.md)
-- [Komanda işi, paketlər və AI istifadəsi](docs/team.md)
+- [Fərdi iş qaydası, paketlər və AI istifadəsi](docs/workflow.md)
 - [Lokal yoxlamaların nəticələri](docs/checks.md)

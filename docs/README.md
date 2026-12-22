@@ -1,5 +1,7 @@
 # Tələbə klubları üçün tədbir platforması
 
+Bu fərdi semestr layihəsində C# və ASP.NET Core ilə tələbə klubları üçün qeydiyyat sistemi hazırladım.
+
 ## Layihə nə edir?
 
 Klub rəhbəri tədbirin vaxtını, məkanını və yer sayını təyin edir. Tələbə öz nömrəsi ilə tədbirə yazılır. Boş yer varsa, qeydiyyat dərhal təsdiqlənir. Bütün yerlər tutulubsa, tələbə gözləmə siyahısına düşür.
@@ -43,7 +45,7 @@ dotnet test StudentClubSystem.slnx --filter FullyQualifiedName~UnitTests --colle
 **1.** `POST /api/clubs`
 
 ```json
-{ "name": "Şahmat klubu", "description": "Çərşənbə günləri görüşürük." }
+{ "name": "Şahmat klubu", "description": "Hər çərşənbə şahmat görüşü keçirilir." }
 ```
 
 **2.** `POST /api/clubs/{clubId}/events` sorğusunda gələcək tarix seçin.

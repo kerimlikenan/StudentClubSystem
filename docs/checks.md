@@ -16,7 +16,7 @@ Aşağıdakı nəticələr ilkin versiyanın Release yığımı üçündür. Yen
 
 Bir yerlik tədbirə paralel göndərilən 16 sorğu bir `Confirmed` və 15 `Waiting` qeydi yaratdı. Eyni tələbə üçün səkkiz paralel sorğu bir aktiv qeydiyyat yaratdı. Eyni yer iki dəfə ləğv ediləndə yalnız bir tələbə növbədən keçdi.
 
-Bu nəticələr lokal yoxlamalara aiddir. GitHub Actions icrası və komanda icmalı ayrıca aparılır. Testlər real tələbə hesabları və giriş hüquqlarını əhatə etmir.
+Cədvəldə lokal yoxlamaların nəticələri verilib. Hər versiyanın avtomatik yoxlamalarını [GitHub Actions tarixçəsində](https://github.com/kerimlikenan/StudentClubSystem/actions) görmək olar. Testlər real tələbə hesabları və giriş hüquqlarını əhatə etmir.
 
 ```sh
 docker compose up -d --wait db
