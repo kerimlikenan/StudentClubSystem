@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+dotnet format StudentClubSystem.slnx --verify-no-changes --no-restore
+dotnet build StudentClubSystem.slnx --no-restore -warnaserror
+dotnet test StudentClubSystem.slnx --no-build --filter 'FullyQualifiedName~UnitTests' --collect "XPlat Code Coverage" --results-directory TestResults

@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'ci/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      db:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: club
+          POSTGRES_PASSWORD: club_local_demo
+          POSTGRES_DB: studentclubs
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U club -d studentclubs"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: |
+          dotnet restore StudentClubSystem.slnx
+          dotnet tool restore
+      - name: Format and lint
+        run: |
+          dotnet format StudentClubSystem.slnx --verify-no-changes --no-restore
+          dotnet build StudentClubSystem.slnx -c Release --no-restore -warnaserror
+      - name: Verify EF migrations
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+        run: >-
+          dotnet ef migrations has-pending-model-changes --no-build --configuration Release
+          --project StudentClubSystem.Infrastructure --startup-project StudentClubSystem
+      - name: Unit and PostgreSQL integration tests
+        run: >-
+          dotnet test StudentClubSystem.slnx -c Release --no-build
+          --collect "XPlat Code Coverage" --results-directory TestResults --logger trx
+      - name: Save coverage and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/
+          if-no-files-found: error
+      - name: Semgrep
+        run: >-
+          docker run --rm --network none -v "$PWD:/src:ro"
+          semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
+          semgrep scan --metrics=off --disable-version-check --config .semgrep.yml --error .
+      - name: Build container
+        run: |
+          docker compose config -q
+          docker build -t studentclub-api:ci .
+          docker image save -o "$RUNNER_TEMP/app.tar" studentclub-api:ci
+      - name: Trivy
+        run: >-
+          docker run --rm -v "$RUNNER_TEMP/app.tar:/scan/app.tar:ro"
+          aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+          image --input /scan/app.tar --scanners vuln --severity HIGH,CRITICAL
+          --ignore-unfixed --exit-code 1 --no-progress
